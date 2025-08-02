@@ -1,0 +1,129 @@
+# GoF Patterns Showcase
+
+Um projeto educacional que demonstra os padrões de design Gang of Four (GoF) com temas bíblicos inspiradores.
+
+## 📖 Sobre o Projeto
+
+Este projeto combina o aprendizado de padrões de design de software com narrativas bíblicas, tornando o conteúdo mais memorável e engajante. Cada padrão GoF é apresentado com um tema bíblico correspondente e um versículo relacionado.
+
+## 🏗️ Arquitetura
+
+O projeto segue a **Clean Architecture** com separação clara de responsabilidades:
+
+- **GoFPatterns.API** - Camada de apresentação (ASP.NET Core Web API)
+- **GoFPatterns.Core** - Lógica de negócio e serviços
+- **GoFPatterns.Models** - Modelos de dados e DTOs
+
+## 🚀 Tecnologias Utilizadas
+
+- .NET 9
+- ASP.NET Core Web API
+- Swagger/OpenAPI
+- C# 12
+
+## 📋 Funcionalidades
+
+- ✅ **Educacional**: Cada padrão GoF explicado com tema bíblico
+- ✅ **Interativo**: Simulação de execução dos padrões
+- ✅ **Completo**: Suporte às 3 categorias GoF
+- ✅ **RESTful API**: Endpoints bem estruturados
+- ✅ **Documentação**: Swagger integrado
+
+## 🔗 Endpoints da API
+
+```
+GET    /api/patterns                    - Todos os padrões
+GET    /api/patterns/category/{category} - Padrões por categoria
+GET    /api/patterns/{id}               - Padrão específico
+POST   /api/patterns/{id}/execute       - Executar simulação
+GET    /api/patterns/{id}/code          - Código fonte do padrão
+GET    /api/patterns/categories         - Todas as categorias
+```
+
+## 🎯 Padrões Implementados
+
+### Criacionais (Creational)
+- **Singleton** - Arca de Noé (apenas uma arca pode existir)
+- **Abstract Factory** - Testamentos (criação de elementos do Antigo e Novo Testamento)
+
+### Estruturais (Structural)
+- **Adapter** - Paulo adaptando a mensagem (adaptação para diferentes culturas)
+
+### Comportamentais (Behavioral)
+- **Command** - Milagres de Jesus (comandos de cura)
+
+## 🛠️ Como Executar
+
+1. **Pré-requisitos**
+   - .NET 9 SDK
+   - Visual Studio 2022 ou VS Code
+
+2. **Clonando o repositório**
+   ```bash
+   git clone https://github.com/alexdevelopnet/GoFPatternsShowCase.git
+   cd GoFPatternsShowCase
+   ```
+
+3. **Executando a API**
+   ```bash
+   cd Backend
+   dotnet restore
+   dotnet build
+   dotnet run --project GoFPatterns.API
+   ```
+
+4. **Acessando a documentação**
+   - Abra o navegador em `https://localhost:7000` (ou a porta indicada)
+   - A documentação Swagger estará disponível na raiz
+
+## 📚 Exemplos de Uso
+
+### Obter todos os padrões
+```http
+GET /api/patterns
+```
+
+### Executar um padrão
+```http
+POST /api/patterns/1/execute
+Content-Type: application/json
+
+{
+  "parameters": {}
+}
+```
+
+### Obter código de um padrão
+```http
+GET /api/patterns/1/code
+```
+
+## 🎨 Temas Bíblicos
+
+Cada padrão de design é associado a uma história ou conceito bíblico:
+
+- **Singleton + Arca de Noé**: "Apenas uma arca foi construída para salvar a humanidade"
+- **Abstract Factory + Testamentos**: "Criação de famílias de objetos do Antigo e Novo Testamento"
+- **Adapter + Paulo**: "Paulo adaptava sua mensagem para diferentes culturas"
+- **Command + Milagres**: "Jesus executava milagres como comandos divinos"
+
+## 🤝 Contribuindo
+
+1. Faça um fork do projeto
+2. Crie uma branch para sua feature (`git checkout -b feature/AmazingFeature`)
+3. Commit suas mudanças (`git commit -m 'Add some AmazingFeature'`)
+4. Push para a branch (`git push origin feature/AmazingFeature`)
+5. Abra um Pull Request
+
+## 📄 Licença
+
+Este projeto está sob a licença MIT. Veja o arquivo [LICENSE](LICENSE) para mais detalhes.
+
+## 👨‍💻 Autor
+
+**Alex Developer**
+- GitHub: [@alexdevelopnet](https://github.com/alexdevelopnet)
+
+---
+
+*"Porque dele, e por ele, e para ele são todas as coisas; glória, pois, a ele eternamente. Amém." - Romanos 11:36*
