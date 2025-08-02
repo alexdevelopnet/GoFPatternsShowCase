@@ -42,15 +42,25 @@ GET    /api/patterns/categories         - Todas as categorias
 
 ## 🎯 Padrões Implementados
 
-### Criacionais (Creational)
-- **Singleton** - Arca de Noé (apenas uma arca pode existir)
-- **Abstract Factory** - Testamentos (criação de elementos do Antigo e Novo Testamento)
+### 🏗️ Criacionais (Creational)
 
-### Estruturais (Structural)
-- **Adapter** - Paulo adaptando a mensagem (adaptação para diferentes culturas)
+| ID | Padrão | Tema Bíblico | Versículo | Descrição |
+|---|---|---|---|---|
+| **1** | **Factory Method** | Impressão de Versículos | "Toda Escritura é inspirada por Deus" - 2 Timóteo 3:16 | Cria objetos sem especificar suas classes concretas |
+| **2** | **Singleton** | Arca de Noé | "Faze para ti uma arca" - Gênesis 6:14 | Garante uma única instância de uma classe |
+| **3** | **Abstract Factory** | Testamentos | "Eis que dias vêm, diz o Senhor, em que farei um concerto novo" - Jeremias 31:31 | Cria famílias de objetos relacionados |
 
-### Comportamentais (Behavioral)
-- **Command** - Milagres de Jesus (comandos de cura)
+### 🏛️ Estruturais (Structural)
+
+| ID | Padrão | Tema Bíblico | Versículo | Descrição |
+|---|---|---|---|---|
+| **8** | **Adapter** | Paulo adaptando a mensagem | "Fiz-me fraco para com os fracos, para ganhar os fracos" - 1 Coríntios 9:22 | Permite que classes incompatíveis trabalhem juntas |
+
+### ⚡ Comportamentais (Behavioral)
+
+| ID | Padrão | Tema Bíblico | Versículo | Descrição |
+|---|---|---|---|---|
+| **15** | **Command** | Milagres de Jesus | "Levanta-te, toma o teu leito e anda" - João 5:8 | Encapsula uma solicitação como um objeto |
 
 ## 🛠️ Como Executar
 
@@ -79,13 +89,33 @@ GET    /api/patterns/categories         - Todas as categorias
 ## 📚 Exemplos de Uso
 
 ### Obter todos os padrões
+
 ```http
 GET /api/patterns
 ```
 
-### Executar um padrão
+### Obter padrões por categoria
+
 ```http
-POST /api/patterns/1/execute
+GET /api/patterns/category/Creational
+GET /api/patterns/category/Structural
+GET /api/patterns/category/Behavioral
+```
+
+### Obter padrão específico por ID
+
+```http
+GET /api/patterns/1   # Factory Method
+GET /api/patterns/2   # Singleton (Arca de Noé)
+GET /api/patterns/3   # Abstract Factory (Testamentos)
+GET /api/patterns/8   # Adapter (Paulo)
+GET /api/patterns/15  # Command (Milagres de Jesus)
+```
+
+### Executar simulação de padrão
+
+```http
+POST /api/patterns/2/execute   # Executar Singleton (Arca de Noé)
 Content-Type: application/json
 
 {
@@ -93,9 +123,30 @@ Content-Type: application/json
 }
 ```
 
-### Obter código de um padrão
 ```http
-GET /api/patterns/1/code
+POST /api/patterns/15/execute  # Executar Command (Milagres)
+Content-Type: application/json
+
+{
+  "parameters": {
+    "paciente": "Paralítico",
+    "local": "Betesda"
+  }
+}
+```
+
+### Obter código fonte de um padrão
+
+```http
+GET /api/patterns/1/code   # Código do Factory Method
+GET /api/patterns/2/code   # Código do Singleton
+GET /api/patterns/8/code   # Código do Adapter
+```
+
+### Obter todas as categorias
+
+```http
+GET /api/patterns/categories
 ```
 
 ## 🎨 Temas Bíblicos
