@@ -31,13 +31,43 @@ O projeto segue a **Clean Architecture** com separação clara de responsabilida
 
 ## 🔗 Endpoints da API
 
+### Padrões Criacionais
 ```
-GET    /api/patterns                    - Todos os padrões
-GET    /api/patterns/category/{category} - Padrões por categoria
-GET    /api/patterns/{id}               - Padrão específico
-POST   /api/patterns/{id}/execute       - Executar simulação
-GET    /api/patterns/{id}/code          - Código fonte do padrão
-GET    /api/patterns/categories         - Todas as categorias
+GET    /api/creational-patterns/factory-method      - Factory Method
+POST   /api/creational-patterns/factory-method/exemplo
+GET    /api/creational-patterns/abstract-factory-didatico
+POST   /api/creational-patterns/abstract-factory/exemplo
+GET    /api/creational-patterns/singleton           - Singleton
+POST   /api/creational-patterns/singleton/exemplo-historias
+POST   /api/creational-patterns/singleton/exemplo-arca
+GET    /api/creational-patterns/builder             - Builder
+POST   /api/creational-patterns/builder/exemplo
+GET    /api/creational-patterns/prototype           - Prototype
+POST   /api/creational-patterns/prototype/exemplo
+```
+
+### Padrões Estruturais
+```
+GET    /api/structural-patterns/adapter             - Adapter
+POST   /api/structural-patterns/adapter/exemplo
+GET    /api/structural-patterns/bridge              - Bridge
+POST   /api/structural-patterns/bridge/exemplo
+GET    /api/structural-patterns/composite           - Composite
+POST   /api/structural-patterns/composite/exemplo
+GET    /api/structural-patterns/decorator           - Decorator
+POST   /api/structural-patterns/decorator/exemplo
+```
+
+### Padrões Comportamentais
+```
+GET    /api/behavioral-patterns/command             - Command
+POST   /api/behavioral-patterns/command/exemplo
+GET    /api/behavioral-patterns/observer            - Observer
+POST   /api/behavioral-patterns/observer/exemplo
+GET    /api/behavioral-patterns/strategy            - Strategy
+POST   /api/behavioral-patterns/strategy/exemplo
+GET    /api/behavioral-patterns/template-method     - Template Method
+POST   /api/behavioral-patterns/template-method/exemplo
 ```
 
 ## 🎯 Padrões Implementados
@@ -49,18 +79,26 @@ GET    /api/patterns/categories         - Todas as categorias
 | **1** | **Factory Method** | Impressão de Versículos | "Toda Escritura é inspirada por Deus" - 2 Timóteo 3:16 | Cria objetos sem especificar suas classes concretas |
 | **2** | **Singleton** | Arca de Noé | "Faze para ti uma arca" - Gênesis 6:14 | Garante uma única instância de uma classe |
 | **3** | **Abstract Factory** | Testamentos | "Eis que dias vêm, diz o Senhor, em que farei um concerto novo" - Jeremias 31:31 | Cria famílias de objetos relacionados |
+| **4** | **Builder** | Construção do Templo | "E edificou Salomão a casa do Senhor" - 2 Crônicas 3:1 | Constrói objetos complexos passo a passo |
+| **5** | **Prototype** | Multiplicação dos Pães | "E tomando os cinco pães e os dois peixes" - Lucas 9:16 | Cria novos objetos clonando protótipos |
 
 ### 🏛️ Estruturais (Structural)
 
 | ID | Padrão | Tema Bíblico | Versículo | Descrição |
 |---|---|---|---|---|
 | **8** | **Adapter** | Paulo adaptando a mensagem | "Fiz-me fraco para com os fracos, para ganhar os fracos" - 1 Coríntios 9:22 | Permite que classes incompatíveis trabalhem juntas |
+| **9** | **Bridge** | Dons Espirituais | "Há diversidade de dons, mas o Espírito é o mesmo" - 1 Coríntios 12:4 | Desacopla abstração de implementação |
+| **10** | **Composite** | Corpo de Cristo | "Porque, assim como o corpo é um, e tem muitos membros" - 1 Coríntios 12:12 | Trata objetos individuais e compostos uniformemente |
+| **11** | **Decorator** | Vestes do Sumo Sacerdote | "E farás vestes sagradas a Arão" - Êxodo 28:2 | Adiciona responsabilidades dinamicamente |
 
 ### ⚡ Comportamentais (Behavioral)
 
 | ID | Padrão | Tema Bíblico | Versículo | Descrição |
 |---|---|---|---|---|
 | **15** | **Command** | Milagres de Jesus | "Levanta-te, toma o teu leito e anda" - João 5:8 | Encapsula uma solicitação como um objeto |
+| **16** | **Observer** | Profetas e Discípulos | "Eis que eu envio o meu mensageiro" - Malaquias 3:1 | Define dependência um-para-muitos |
+| **17** | **Strategy** | Formas de Oração | "Orai sem cessar" - 1 Tessalonicenses 5:17 | Encapsula algoritmos intercambiáveis |
+| **18** | **Template Method** | Rituais do Templo | "Tudo tem o seu tempo determinado" - Eclesiastes 3:1 | Define esqueleto de algoritmo |
 
 ## 🛠️ Como Executar
 
@@ -115,23 +153,81 @@ GET /api/patterns/15  # Command (Milagres de Jesus)
 ### Executar simulação de padrão
 
 ```http
-POST /api/patterns/2/execute   # Executar Singleton (Arca de Noé)
+POST /api/creational-patterns/builder/exemplo
 Content-Type: application/json
 
 {
-  "parameters": {}
+  "fundacao": true,
+  "paredes": true,
+  "teto": true,
+  "mobiliar": true
 }
 ```
 
 ```http
-POST /api/patterns/15/execute  # Executar Command (Milagres)
+POST /api/creational-patterns/prototype/exemplo
 Content-Type: application/json
 
 {
-  "parameters": {
-    "paciente": "Paralítico",
-    "local": "Betesda"
-  }
+  "quantidade": 5
+}
+```
+
+```http
+POST /api/structural-patterns/bridge/exemplo
+Content-Type: application/json
+
+{
+  "ministrio": "apostolo",
+  "dom": "profecia"
+}
+```
+
+```http
+POST /api/structural-patterns/composite/exemplo
+Content-Type: application/json
+
+{
+  "membros": ["João", "Maria", "Pedro"],
+  "ministerios": ["Louvor", "Ensino", "Intercessão"]
+}
+```
+
+```http
+POST /api/structural-patterns/decorator/exemplo
+Content-Type: application/json
+
+{
+  "decoradores": ["peitoral", "turban", "cinto"]
+}
+```
+
+```http
+POST /api/behavioral-patterns/observer/exemplo
+Content-Type: application/json
+
+{
+  "profeta": "Jeremias",
+  "mensagem": "Arrependei-vos!",
+  "discipulos": ["Baruque", "Ezequiel"]
+}
+```
+
+```http
+POST /api/behavioral-patterns/strategy/exemplo
+Content-Type: application/json
+
+{
+  "tipo": "adoracao"
+}
+```
+
+```http
+POST /api/behavioral-patterns/template-method/exemplo
+Content-Type: application/json
+
+{
+  "ritual": "oferta_queimada"
 }
 ```
 
@@ -153,10 +249,24 @@ GET /api/patterns/categories
 
 Cada padrão de design é associado a uma história ou conceito bíblico:
 
+### 🏗️ Padrões Criacionais
+- **Factory Method + Profetas**: "Deus chama diferentes profetas para missões específicas"
 - **Singleton + Arca de Noé**: "Apenas uma arca foi construída para salvar a humanidade"
-- **Abstract Factory + Testamentos**: "Criação de famílias de objetos do Antigo e Novo Testamento"
-- **Adapter + Paulo**: "Paulo adaptava sua mensagem para diferentes culturas"
-- **Command + Milagres**: "Jesus executava milagres como comandos divinos"
+- **Abstract Factory + Pragas do Egito**: "Criação de famílias de pragas relacionadas"
+- **Builder + Templo de Salomão**: "Construção passo a passo do templo sagrado"
+- **Prototype + Multiplicação dos Pães**: "Jesus multiplica pães clonando o original"
+
+### 🏛️ Padrões Estruturais
+- **Adapter + José no Egito**: "José adapta mensagens divinas para Faraó"
+- **Bridge + Dons Espirituais**: "Dons são independentes dos ministérios que os exercem"
+- **Composite + Corpo de Cristo**: "Igreja como corpo com membros individuais e grupos"
+- **Decorator + Vestes do Sumo Sacerdote**: "Vestes sagradas adicionam funcionalidades"
+
+### ⚡ Padrões Comportamentais
+- **Command + Milagres de Jesus**: "Jesus executava milagres como comandos divinos"
+- **Observer + Profetas e Discípulos**: "Profetas anunciam, discípulos observam e reagem"
+- **Strategy + Formas de Oração**: "Diferentes estratégias de oração (adoração, súplica, etc.)"
+- **Template Method + Rituais do Templo**: "Rituais seguem sequência fixa com variações"
 
 ## 🤝 Contribuindo
 

@@ -15,6 +15,24 @@ builder.Services.AddSwaggerGen(c =>
         Version = "v1",
         Description = "API para demonstração dos padrões GoF com temas bíblicos"
     });
+    
+    // Comentado temporariamente para resolver erro 500
+    /*
+    try 
+    {
+        var xmlFile = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
+        var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFile);
+        
+        if (File.Exists(xmlPath))
+        {
+            c.IncludeXmlComments(xmlPath, includeControllerXmlComments: true);
+        }
+    }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Erro ao carregar documentação XML: {ex.Message}");
+    }
+    */
 });
 
 // Configure CORS
